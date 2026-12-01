@@ -1,7 +1,7 @@
 [project]
     authors = [{ name = "Nate Landau", email = "github@natelandau.com" }]
     dependencies = [
-        "authlib>=1.9.9,<2.0.0",
+        "authlib>=1.9.10,<2.0.0",
         "flask-caching>=2.5.1",
         "flask-debugtoolbar>=0.16.0",
         "flask-session>=0.8.0",
@@ -18,8 +18,8 @@
         "markdown2>=2.5.5,<3.0.0",
         "pillow>=13.0.0",
         "pydantic-settings>=2.16.3,<3.0.0",
-        "pydantic[email]>=2.14.3,<3.0.0",
-        "redis>=8.1.0,<9.0.0",
+        "pydantic[email]>=2.14.4,<3.0.0",
+        "redis>=8.2.0,<9.0.0",
         "requests>=2.34.2,<3.0.0",
     ]
     description = "Web client for the Valentina Noir API."
