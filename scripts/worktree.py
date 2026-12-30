@@ -46,7 +46,7 @@ LOCAL_HOSTS = frozenset({"127.0.0.1", "localhost", "::1", "0.0.0.0"})  # noqa: S
 DEFAULT_PORT = 8089
 
 # Credentials compose-db.yml gives the container
-CONTAINER_REDIS_PASSWORD = "redispassword"  # noqa: S105
+CONTAINER_REDIS_PASSWORD = "redispassword"  # noqa: S105  # betterleaks:allow
 DEV_REDIS_URL = f"redis://:{CONTAINER_REDIS_PASSWORD}@127.0.0.1:{DEV_REDIS_PORT}/0"
 
 KEY_REDIS_URL = "VWEB_REDIS__URL"

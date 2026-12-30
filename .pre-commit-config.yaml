@@ -78,11 +78,10 @@ repos:
       - id: check-github-workflows
         args: ["--verbose"]
 
-  - repo: "https://github.com/gitleaks/gitleaks"
-    rev: v8.30.1
+  - repo: "https://github.com/betterleaks/betterleaks"
+    rev: v2.0.3
     hooks:
-      - id: gitleaks
-        args: ["--config", "gitleaks.toml"]
+      - id: betterleaks
 
   - repo: "https://github.com/crate-ci/committed"
     rev: v1.1.12

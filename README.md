@@ -53,7 +53,7 @@ At a minimum, set `VWEB_SECRET_KEY`, the `VWEB_API__*` block, and `VWEB_REDIS__U
 For local development, point Redis at the development container that `compose-db.yml` defines:
 
 ```bash
-VWEB_REDIS__URL=redis://:redispassword@127.0.0.1:6380/0
+VWEB_REDIS__URL=redis://:redispassword@127.0.0.1:6380/0 # betterleaks:allow
 ```
 
 The container listens on port 6380, so it does not collide with a Valentina Noir API that uses Redis on port 6379.
@@ -86,7 +86,7 @@ The most important variables:
 | `VWEB_SECRET_KEY`                    | Flask session secret. Must be changed for production.                                                                                                            |
 | `VWEB_API__BASE_URL`                 | URL of the Valentina API.                                                                                                                                        |
 | `VWEB_API__API_KEY`                  | API key for the Valentina API.                                                                                                                                   |
-| `VWEB_REDIS__URL`                    | Redis connection URL. For local development, use `redis://:redispassword@127.0.0.1:6380/0`.                                                                      |
+| `VWEB_REDIS__URL`                    | Redis connection URL. For local development, use `redis://:redispassword@127.0.0.1:6380/0`. <!-- betterleaks:allow -->                                           |
 | `VWEB_OAUTH__DISCORD__CLIENT_ID`     | Discord OAuth client ID.                                                                                                                                         |
 | `VWEB_OAUTH__DISCORD__CLIENT_SECRET` | Discord OAuth client secret.                                                                                                                                     |
 | `VWEB_OAUTH__GITHUB__CLIENT_ID`      | GitHub OAuth client ID.                                                                                                                                          |

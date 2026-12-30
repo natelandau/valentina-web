@@ -35,7 +35,10 @@ if TYPE_CHECKING:
 
     from pytest_mock import MockerFixture
 
-MAIN = MainSettings(redis_url="redis://:redispassword@127.0.0.1:6380/0", port=8089)
+MAIN = MainSettings(
+    redis_url="redis://:redispassword@127.0.0.1:6380/0",  # betterleaks:allow
+    port=8089,
+)
 
 
 def _write_env(directory: Path, text: str) -> None:
@@ -51,10 +54,16 @@ def repo(tmp_path: Path, mocker: MockerFixture) -> tuple[Path, list[Path], Magic
         tuple: The main checkout, the worktrees, the mocked `_git`, and the mocked `LocalRedis`.
     """
     main = tmp_path / "main"
-    _write_env(main, f"{KEY_REDIS_URL}=redis://:redispassword@127.0.0.1:6380/0\n")
+    _write_env(
+        main,
+        f"{KEY_REDIS_URL}=redis://:redispassword@127.0.0.1:6380/0\n",  # betterleaks:allow
+    )
     worktrees = [main / ".worktrees" / f"wt{slot}" for slot in range(1, 6)]
     for slot, path in enumerate(worktrees, start=1):
-        _write_env(path, f"{KEY_REDIS_URL}=redis://:redispassword@127.0.0.1:6380/{slot}\n")
+        _write_env(
+            path,
+            f"{KEY_REDIS_URL}=redis://:redispassword@127.0.0.1:6380/{slot}\n",  # betterleaks:allow
+        )
     mocker.patch.object(
         Checkouts, "discover", return_value=Checkouts(main=main, worktrees=worktrees)
     )
@@ -175,10 +184,10 @@ def test_add_local_files_links_local_instructions_to_mains_target(tmp_path: Path
         (None, True),
         ("", False),
         ("redis://127.0.0.1:6379/0", True),
-        ("redis://:pw@localhost/0", True),
+        ("redis://:pw@localhost/0", True),  # betterleaks:allow
         ("redis://[::1]:6379/0", True),
         ("redis://0.0.0.0:6379/0", True),
-        ("redis://:redispassword@127.0.0.1:6380/0", False),
+        ("redis://:redispassword@127.0.0.1:6380/0", False),  # betterleaks:allow
         ("redis://:pw@redis.example.com:6379/0", False),
     ],
 )
@@ -280,7 +289,7 @@ def test_port_for_adds_the_slot_to_mains_port() -> None:
     [
         ("redis://127.0.0.1:6380", 0),
         ("redis://127.0.0.1:6380/", 0),
-        ("redis://:pw@127.0.0.1:6380/3", 3),
+        ("redis://:pw@127.0.0.1:6380/3", 3),  # betterleaks:allow
     ],
 )
 def test_redis_db_reads_the_logical_database(url: str, expected: int) -> None:
@@ -291,15 +300,19 @@ def test_redis_db_reads_the_logical_database(url: str, expected: int) -> None:
 
 def test_with_redis_db_keeps_credentials() -> None:
     """Verify switching the logical database keeps the host and password."""
-    # Given / When / Then
-    assert with_redis_db("redis://:pw@127.0.0.1:6380/0", 4) == "redis://:pw@127.0.0.1:6380/4"
+    # Given
+    main_url = "redis://:pw@127.0.0.1:6380/0"  # betterleaks:allow
+    slot_url = "redis://:pw@127.0.0.1:6380/4"  # betterleaks:allow
+
+    # When / Then
+    assert with_redis_db(main_url, 4) == slot_url
 
 
 @pytest.mark.parametrize(
     ("url", "accepted"),
     [
-        ("redis://:redispassword@127.0.0.1:6380/0", True),
-        ("redis://:pw@localhost:6380/2", True),
+        ("redis://:redispassword@127.0.0.1:6380/0", True),  # betterleaks:allow
+        ("redis://:pw@localhost:6380/2", True),  # betterleaks:allow
         (None, False),
         ("redis://127.0.0.1:6379/0", False),
         ("redis://:pw@redis.example.com:6380/0", False),
@@ -333,7 +346,11 @@ def test_dev_redis_error_never_echoes_the_url() -> None:
     [
         pytest.param({KEY_REDIS_URL: str(MAIN.redis_url)}, None, id="mirrors-main"),
         pytest.param({}, None, id="empty"),
-        pytest.param({KEY_REDIS_URL: "redis://:pw@127.0.0.1:6380/5"}, 5, id="assigned"),
+        pytest.param(
+            {KEY_REDIS_URL: "redis://:pw@127.0.0.1:6380/5"},  # betterleaks:allow
+            5,
+            id="assigned",
+        ),
     ],
 )
 def test_slot_of(env: dict[str, str], expected: int | None) -> None:
@@ -348,7 +365,7 @@ def test_slot_of(env: dict[str, str], expected: int | None) -> None:
         pytest.param({1, 2, 3, 4, 5}, MAIN, [], id="all-taken"),
         pytest.param(
             set(),
-            MainSettings(redis_url="redis://:pw@127.0.0.1:6380/2", port=8089),
+            MainSettings(redis_url="redis://:pw@127.0.0.1:6380/2", port=8089),  # betterleaks:allow
             [1, 3, 4, 5],
             id="skips-mains-database",
         ),

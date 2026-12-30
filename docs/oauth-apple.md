@@ -75,7 +75,7 @@ PEM; store them on one line with the newlines escaped as `\n`:
 VWEB_OAUTH__APPLE__SERVICES_ID=org.example.web
 VWEB_OAUTH__APPLE__TEAM_ID=ABCDE12345
 VWEB_OAUTH__APPLE__KEY_ID=KEY1234567
-VWEB_OAUTH__APPLE__PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\nMIG...\n-----END PRIVATE KEY-----\n"
+VWEB_OAUTH__APPLE__PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\nMIG...\n-----END PRIVATE KEY-----\n" # betterleaks:allow
 ```
 
 To generate the escaped one-liner from the downloaded key:
