@@ -195,7 +195,7 @@ def test_hook_skips_context_load(
             sess["user_id"] = session_user
             sess["company_id"] = CO
 
-    client.get(path)
+    client.get(path).close()
 
     mock_context_load.assert_not_called()
 
