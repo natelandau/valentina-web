@@ -23,7 +23,7 @@ RUN npx @tailwindcss/cli \
 # ============================================================
 # Stage 2: Python builder - install dependencies and project
 # ============================================================
-FROM ghcr.io/astral-sh/uv:0.11.3-python3.13-trixie-slim AS python-builder
+FROM ghcr.io/astral-sh/uv:0.14.0-python3.13-trixie-slim AS python-builder
 
 # Build-time system deps for any native extensions
 RUN apt-get update && apt-get install -y --no-install-recommends \
