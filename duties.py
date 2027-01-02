@@ -213,6 +213,27 @@ def lint(ctx: Context) -> None:
 
 
 @duty(capture=CI)
+def pin_uv(ctx: Context) -> None:
+    """Pin the Dockerfile's uv image to the locally installed uv version."""
+    version_output = ctx.run(["uv", "--version"], title="uv version", capture=True)
+    match = re.search(r"(\d+\.\d+\.\d+)", version_output)
+    if match is None:
+        msg = f"Could not parse uv version from output: {version_output!r}"
+        raise RuntimeError(msg)
+    dockerfile = PROJECT_ROOT / "Dockerfile"
+    dockerfile_content, count = re.subn(
+        r"(ghcr\.io/astral-sh/uv:)\d+\.\d+\.\d+",
+        rf"\g<1>{match.group(1)}",
+        dockerfile.read_text(encoding="utf-8"),
+    )
+    if count == 0:
+        msg = f"Expected a uv image pinned by version in {dockerfile}"
+        raise RuntimeError(msg)
+    dockerfile.write_text(dockerfile_content, encoding="utf-8")
+    console.print(f"[green]✓[/green] [bold]Dockerfile pinned to uv {match.group(1)}[/bold]")
+
+
+@duty(capture=CI, post=[pin_uv])
 def update(ctx: Context) -> None:
     """Update the project."""
     ctx.run(["uv", "lock", "--upgrade"], title="update uv lock")

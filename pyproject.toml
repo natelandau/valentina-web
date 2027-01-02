@@ -1,7 +1,7 @@
 [project]
     authors = [{ name = "Nate Landau", email = "github@natelandau.com" }]
     dependencies = [
-        "authlib>=1.9.9,<2.0.0",
+        "authlib>=1.10.0,<2.0.0",
         "flask-caching>=2.5.1",
         "flask-debugtoolbar>=0.16.0",
         "flask-session>=0.8.0",
@@ -9,17 +9,17 @@
         "flask-wtf>=1.3.0",
         "flask>=3.1.3, <4.0.0",
         "gunicorn>=27.0.1",
-        "httpx2>=2.16.2,<3.0.0",
+        "httpx2>=2.18.4,<3.0.0",
         "humanize>=4.17.0,<5.0.0",
         "jinja2-fragments>=1.12.0",
-        "jinjax>=0.68",
+        "jinjax>=0.70",
         "joserfc>=1.8.0,<2.0.0",
         "loguru>=0.8.0",
-        "markdown2>=2.5.5,<3.0.0",
+        "markdown2>=2.5.6,<3.0.0",
         "pillow>=13.0.0",
-        "pydantic-settings>=2.16.3,<3.0.0",
-        "pydantic[email]>=2.14.3,<3.0.0",
-        "redis>=8.1.0,<9.0.0",
+        "pydantic-settings>=2.17.0,<3.0.0",
+        "pydantic[email]>=2.14.4,<3.0.0",
+        "redis>=8.2.1,<9.0.0",
         "requests>=2.34.2,<3.0.0",
     ]
     description = "Web client for the Valentina Noir API."
@@ -34,16 +34,16 @@
 
 [build-system]
     build-backend = "uv_build"
-    requires      = ["uv_build>=0.11.0, <0.12.0"]
+    requires      = ["uv_build>=0.14.0,<0.15"]
 
 [dependency-groups]
     dev = [
-        "commitizen>=4.19.3",
-        "djlint>=1.54.0",
-        "duty>=1.10.1",
-        "gate-cache>=0.11.0",
-        "polyfactory>=3.5.0,<4.0.0",
-        "prek>=0.5.11",
+        "commitizen>=4.21.3",
+        "djlint>=1.55.10",
+        "duty>=1.11.0",
+        "gate-cache>=0.13.0",
+        "polyfactory>=3.5.1,<4.0.0",
+        "prek>=0.6.2",
         "pytest-clarity>=1.0.1",
         "pytest-cov>=7.1.0",
         "pytest-devtools>=1.3.0",
@@ -52,13 +52,13 @@
         "pytest-repeat>=0.9.4",
         "pytest-sugar>=1.1.1",
         "pytest-timeout>=2.4.0",
-        "pytest-xdist>=3.8.0",
-        "python-dotenv>=1.2.4",
+        "pytest-xdist>=3.9.0",
+        "python-dotenv>=1.2.5",
         "respx>=0.23.1",
-        "ruff>=0.17.5",
-        "shellcheck-py>=0.11.0.1",
-        "ty>=0.0.105",
-        "typos>=1.52.2",
+        "ruff>=0.17.8",
+        "shellcheck-py>=0.12.0.1",
+        "ty>=1.5.0",
+        "typos>=1.54.0",
         "yamllint>=1.38.0",
     ]
 
